@@ -1,10 +1,12 @@
-public class Nodo
+using System;
+
+public class NodoDoble
 {
     public int Dato;
-    public Nodo? Siguiente;
-    public Nodo? Anterior;
+    public NodoDoble? Siguiente;
+    public NodoDoble? Anterior;
 
-    public Nodo(int dato)
+    public NodoDoble(int dato)
     {
         Dato = dato;
     }
@@ -12,12 +14,12 @@ public class Nodo
 
 public class ListaDoble
 {
-    private Nodo? primero;
-    private Nodo? ultimo;
+    private NodoDoble? primero;
+    private NodoDoble? ultimo;
 
     public void Insertar(int dato)
     {
-        Nodo nuevo = new Nodo(dato);
+        NodoDoble nuevo = new NodoDoble(dato);
 
         if (primero == null)
         {
@@ -33,7 +35,7 @@ public class ListaDoble
 
     public bool Buscar(int dato)
     {
-        Nodo? actual = primero;
+        NodoDoble? actual = primero;
 
         while (actual != null)
         {
@@ -48,7 +50,7 @@ public class ListaDoble
 
     public bool Eliminar(int dato)
     {
-        Nodo? actual = primero;
+        NodoDoble? actual = primero;
 
         while (actual != null && actual.Dato != dato)
             actual = actual.Siguiente;
@@ -71,7 +73,7 @@ public class ListaDoble
 
     public void Mostrar()
     {
-        Nodo? actual = primero;
+        NodoDoble? actual = primero;
 
         while (actual != null)
         {

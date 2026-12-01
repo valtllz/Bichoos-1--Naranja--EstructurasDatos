@@ -1,8 +1,20 @@
 using System;
 
+public class NodoCircular
+{
+    public string Momento;
+    public NodoCircular Siguiente;
+
+    public NodoCircular(string momento)
+    {
+        Momento = momento;
+        Siguiente = null!;
+    }
+}
+
 public class ListaCircular
 {
-    private Nodo cabeza = null!;
+    private NodoCircular cabeza = null!;
 
     public void Inicializar()
     {
@@ -14,7 +26,7 @@ public class ListaCircular
 
     public void Agregar(string momento)
     {
-        Nodo nuevo = new Nodo(momento);
+        NodoCircular nuevo = new NodoCircular(momento);
 
         if (cabeza == null)
         {
@@ -23,7 +35,7 @@ public class ListaCircular
             return;
         }
 
-        Nodo temp = cabeza;
+        NodoCircular temp = cabeza;
 
         while (temp.Siguiente != cabeza)
         {
@@ -36,7 +48,13 @@ public class ListaCircular
 
     public void Mostrar()
     {
-        Nodo temp = cabeza;
+        if (cabeza == null)
+        {
+            Console.WriteLine("La lista circular está vacía.");
+            return;
+        }
+
+        NodoCircular temp = cabeza;
 
         do
         {
@@ -50,6 +68,12 @@ public class ListaCircular
 
     public void Avanzar()
     {
+        if (cabeza == null)
+        {
+            Console.WriteLine("La lista circular está vacía.");
+            return;
+        }
+
         Console.WriteLine("Actual: " + cabeza.Momento);
 
         cabeza = cabeza.Siguiente;
@@ -59,7 +83,13 @@ public class ListaCircular
 
     public void Buscar(string momento)
     {
-        Nodo temp = cabeza;
+        if (cabeza == null)
+        {
+            Console.WriteLine("La lista circular está vacía.");
+            return;
+        }
+
+        NodoCircular temp = cabeza;
 
         do
         {
